@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions - Finance Tracker{% endblock %}
+
+{% block content %}
+<div class="transactions-page">
+    <h1>Transactions</h1>
+
+    <!-- Add Transaction Form -->
+    <div class="add-transaction-section">
+        <h2>Add New Transaction</h2>
+        <form id="addTransactionForm" class="transaction-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="formType">Type *</label>
+                    <select id="formType" required>
+                        <option value="">Select Type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="formAmount">Amount *</label>
+                    <input type="number" id="formAmount" placeholder="₹0.00" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="formCategory">Category *</label>
+                    <select id="formCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="groceries">Groceries</option>
+                        <option value="utilities">Utilities</option>
+                        <option value="rent">Rent</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="salary">Salary</option>
+                        <option value="freelance">Freelance</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="formDate">Date *</label>
+                    <input type="date" id="formDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="formDescription">Description</label>
+                    <input type="text" id="formDescription" placeholder="Optional details">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Add Transaction</button>
+                <button type="reset" class="btn btn-secondary">Clear</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-section">
+        <h3>Filters</h3>
+        <div class="filter-controls">
+            <div class="form-group">
+                <label for="filterType">Type</label>
+                <select id="filterType">
+                    <option value="">All</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filterCategory">Category</label>
+                <select id="filterCategory">
+                    <option value="">All</option>
+                    <option value="groceries">Groceries</option>
+                    <option value="utilities">Utilities</option>
+                    <option value="rent">Rent</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="salary">Salary</option>
+                    <option value="freelance">Freelance</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filterMonth">Month</label>
+                <input type="month" id="filterMonth">
+            </div>
+            <button class="btn btn-secondary" onclick="applyFilters()">Apply Filters</button>
+        </div>
+    </div>
+
+    <!-- Transactions Table -->
+    <div class="transactions-table-section">
+        <h2>Transaction History</h2>
+        <table class="transactions-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="transactionsTableBody">
+                <tr>
+                    <td colspan="6" class="no-data">No transactions found. Add one to get started!</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="transactions-summary">
+        <div class="stat-box">
+            <h3>Total Income</h3>
+            <p id="summaryIncome" class="stat-value income">$0.00</p>
+        </div>
+        <div class="stat-box">
+            <h3>Total Expenses</h3>
+            <p id="summaryExpenses" class="stat-value expense">$0.00</p>
+        </div>
+        <div class="stat-box">
+            <h3>Net Balance</h3>
+            <p id="summaryNet" class="stat-value">$0.00</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function applyFilters() {
+        console.log('Filters applied');
+        // Filter logic will be implemented later
+    }
+</script>
+{% endblock %}

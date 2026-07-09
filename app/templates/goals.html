@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Savings Goals - Finance Tracker{% endblock %}
+
+{% block content %}
+<div class="goals-page">
+    <h1>Savings Goals</h1>
+
+    <!-- Create New Goal -->
+    <div class="add-goal-section">
+        <h2>Create Savings Goal</h2>
+        <form id="addGoalForm" class="goal-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="goalName">Goal Name *</label>
+                    <input type="text" id="goalName" placeholder="e.g., Vacation, Emergency Fund" required>
+                </div>
+                <div class="form-group">
+                    <label for="goalTarget">Target Amount *</label>
+                    <input type="number" id="goalTarget" placeholder="₹0.00" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="goalDeadline">Target Date *</label>
+                    <input type="date" id="goalDeadline" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="goalCurrent">Current Savings</label>
+                    <input type="number" id="goalCurrent" placeholder="₹0.00" step="0.01" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="goalDescription">Description</label>
+                    <textarea id="goalDescription" placeholder="Optional details about your goal" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Create Goal</button>
+                <button type="reset" class="btn btn-secondary">Clear</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Active Goals -->
+    <div class="goals-section">
+        <h2>Your Savings Goals</h2>
+        <div class="goals-grid" id="goalsGrid">
+            <div class="goal-card">
+                <div class="goal-header">
+                    <h3>Vacation to Japan</h3>
+                    <span class="goal-status on-track">On Track</span>
+                </div>
+                
+                <div class="goal-details">
+                    <p class="goal-deadline">Target: June 15, 2026</p>
+                    <p class="goal-description">Summer vacation to explore Japan</p>
+                </div>
+
+                <div class="goal-progress">
+                    <div class="progress-label">
+                        <span>₹3,20,000 of ₹5,00,000</span>
+                        <span class="progress-percent">64%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 64%"></div>
+                    </div>
+                    <div class="progress-info">
+                        <span>Remaining: ₹1,80,000</span>
+                        <span>₹~40,000/month needed</span>
+                    </div>
+                </div>
+
+                <div class="goal-actions">
+                    <button class="btn btn-small btn-primary">Add Funds</button>
+                    <button class="btn btn-small btn-secondary">Edit</button>
+                    <button class="btn btn-small btn-danger">Delete</button>
+                </div>
+            </div>
+
+            <div class="goal-card">
+                <div class="goal-header">
+                    <h3>Emergency Fund</h3>
+                    <span class="goal-status on-track">On Track</span>
+                </div>
+                
+                <div class="goal-details">
+                    <p class="goal-deadline">Target: December 31, 2026</p>
+                    <p class="goal-description">Build a safety net for emergencies</p>
+                </div>
+
+                <div class="goal-progress">
+                    <div class="progress-label">
+                        <span>₹8,50,000 of ₹10,00,000</span>
+                        <span class="progress-percent">85%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                    <div class="progress-info">
+                        <span>Remaining: ₹1,50,000</span>
+                        <span>₹~18,750/month needed</span>
+                    </div>
+                </div>
+
+                <div class="goal-actions">
+                    <button class="btn btn-small btn-primary">Add Funds</button>
+                    <button class="btn btn-small btn-secondary">Edit</button>
+                    <button class="btn btn-small btn-danger">Delete</button>
+                </div>
+            </div>
+
+            <p class="no-data" style="display: none;">No savings goals created yet. Create one to start saving!</p>
+        </div>
+    </div>
+
+    <!-- Goals Summary -->
+    <div class="goals-summary">
+        <h2>Goals Summary</h2>
+        <div class="summary-grid">
+            <div class="summary-card">
+                <h3>Total Goals</h3>
+                <p class="summary-value">2</p>
+            </div>
+            <div class="summary-card">
+                <h3>Total Target</h3>
+                <p class="summary-value">₹15,00,000</p>
+            </div>
+            <div class="summary-card">
+                <h3>Total Saved</h3>
+                <p class="summary-value">₹11,70,000</p>
+            </div>
+            <div class="summary-card">
+                <h3>Overall Progress</h3>
+                <p class="summary-value">78%</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Goal Comparison Chart -->
+    <div class="chart-section">
+        <h2>Goal Progress Overview</h2>
+        <div class="chart-container">
+            <canvas id="goalsChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('goalsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Vacation to Japan', 'Emergency Fund', 'Car Down Payment'],
+            datasets: [
+                {
+                    label: 'Saved',
+                    data: [3200, 8500, 2000],
+                    backgroundColor: '#4CAF50',
+                    borderRadius: 5
+                },
+                {
+                    label: 'Remaining',
+                    data: [1800, 1500, 8000],
+                    backgroundColor: '#E0E0E0',
+                    borderRadius: 5
+                }
+            ]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                stacked: true
+            },
+            scales: {
+                x: {
+                    stacked: true,
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

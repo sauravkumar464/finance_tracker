@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Finance Tracker{% endblock %}
+
+{% block content %}
+<div class="reports-page">
+    <h1>Reports & Analytics</h1>
+
+    <!-- Report Filters -->
+    <div class="report-filters">
+        <h2>Generate Report</h2>
+        <div class="filter-controls">
+            <div class="form-group">
+                <label for="reportPeriod">Period</label>
+                <select id="reportPeriod">
+                    <option value="month">This Month</option>
+                    <option value="quarter">This Quarter</option>
+                    <option value="year">This Year</option>
+                    <option value="custom">Custom Range</option>
+                </select>
+            </div>
+            <div class="form-group" id="customDateRange" style="display: none;">
+                <label for="startDate">Start Date</label>
+                <input type="date" id="startDate">
+            </div>
+            <div class="form-group" id="customDateRange2" style="display: none;">
+                <label for="endDate">End Date</label>
+                <input type="date" id="endDate">
+            </div>
+            <button class="btn btn-primary">Generate Report</button>
+            <button class="btn btn-secondary">Export as PDF</button>
+        </div>
+    </div>
+
+    <!-- Key Metrics -->
+    <div class="metrics-section">
+        <h2>Key Metrics</h2>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>Average Monthly Income</h3>
+                <p class="metric-value">$4,250.00</p>
+                <p class="metric-change positive">↑ 5% from last month</p>
+            </div>
+            <div class="metric-card">
+                <h3>Average Monthly Expenses</h3>
+                <p class="metric-value">$2,180.50</p>
+                <p class="metric-change positive">↓ 3% from last month</p>
+            </div>
+            <div class="metric-card">
+                <h3>Savings Rate</h3>
+                <p class="metric-value">48.7%</p>
+                <p class="metric-change positive">↑ 2% from last month</p>
+            </div>
+            <div class="metric-card">
+                <h3>Discretionary Spending</h3>
+                <p class="metric-value">$425.00</p>
+                <p class="metric-change negative">↑ 8% from last month</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Income vs Expenses Chart -->
+    <div class="chart-section">
+        <h2>Income vs Expenses Trend</h2>
+        <div class="chart-container">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Spending Distribution -->
+    <div class="charts-row">
+        <div class="chart-section half">
+            <h2>Spending Distribution</h2>
+            <div class="chart-container">
+                <canvas id="spendingChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-section half">
+            <h2>Income Sources</h2>
+            <div class="chart-container">
+                <canvas id="incomeChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Analysis -->
+    <div class="analysis-section">
+        <h2>Category Analysis</h2>
+        <table class="analysis-table">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Total Spent</th>
+                    <th>% of Total</th>
+                    <th>Trend</th>
+                    <th>vs. Budget</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Groceries</td>
+                    <td>$420.50</td>
+                    <td>19.3%</td>
+                    <td><span class="trend-up">↑ 5%</span></td>
+                    <td><span class="within-budget">✓ Within</span></td>
+                </tr>
+                <tr>
+                    <td>Utilities</td>
+                    <td>$150.00</td>
+                    <td>6.9%</td>
+                    <td><span class="trend-neutral">— 0%</span></td>
+                    <td><span class="within-budget">✓ Within</span></td>
+                </tr>
+                <tr>
+                    <td>Entertainment</td>
+                    <td>$85.00</td>
+                    <td>3.9%</td>
+                    <td><span class="trend-down">↓ 2%</span></td>
+                    <td><span class="within-budget">✓ Within</span></td>
+                </tr>
+                <tr>
+                    <td>Dining Out</td>
+                    <td>$320.75</td>
+                    <td>14.7%</td>
+                    <td><span class="trend-up">↑ 12%</span></td>
+                    <td><span class="over-budget">⚠ Over</span></td>
+                </tr>
+                <tr>
+                    <td>Transportation</td>
+                    <td>$610.25</td>
+                    <td>28.0%</td>
+                    <td><span class="trend-up">↑ 8%</span></td>
+                    <td><span class="within-budget">✓ Within</span></td>
+                </tr>
+                <tr>
+                    <td>Other</td>
+                    <td>$420.00</td>
+                    <td>19.3%</td>
+                    <td><span class="trend-up">↑ 15%</span></td>
+                    <td><span class="over-budget">⚠ Over</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Insights -->
+    <div class="insights-section">
+        <h2>Insights & Recommendations</h2>
+        <div class="insights-list">
+            <div class="insight">
+                <span class="insight-icon">💡</span>
+                <div class="insight-content">
+                    <h4>Dining Out Increasing</h4>
+                    <p>Your dining out spending has increased 12% this month. Consider meal planning to reduce this expense.</p>
+                </div>
+            </div>
+            <div class="insight">
+                <span class="insight-icon">🎯</span>
+                <div class="insight-content">
+                    <h4>Great Savings Rate</h4>
+                    <p>Your savings rate of 48.7% is excellent! Keep maintaining this discipline to reach your goals faster.</p>
+                </div>
+            </div>
+            <div class="insight">
+                <span class="insight-icon">📈</span>
+                <div class="insight-content">
+                    <h4>Income Growing</h4>
+                    <p>Your income has increased 5% this month. Consider allocating the extra funds to savings goals.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Trend Chart
+    const trendCtx = document.getElementById('trendChart').getContext('2d');
+    new Chart(trendCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [
+                {
+                    label: 'Income',
+                    data: [4000, 4200, 4100, 4250, 4300, 4500],
+                    borderColor: '#4CAF50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Expenses',
+                    data: [2200, 2150, 2300, 2100, 2050, 2200],
+                    borderColor: '#f44336',
+                    backgroundColor: 'rgba(244, 67, 54, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                }
+            }
+        }
+    });
+
+    // Spending Distribution Chart
+    const spendingCtx = document.getElementById('spendingChart').getContext('2d');
+    new Chart(spendingCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Groceries', 'Utilities', 'Transportation', 'Dining', 'Entertainment', 'Other'],
+            datasets: [{
+                data: [420, 150, 610, 320, 85, 420],
+                backgroundColor: [
+                    '#FF6384',
+                    '#36A2EB',
+                    '#FFCE56',
+                    '#4BC0C0',
+                    '#9966FF',
+                    '#FF9F40'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'right',
+                }
+            }
+        }
+    });
+
+    // Income Sources Chart
+    const incomeCtx = document.getElementById('incomeChart').getContext('2d');
+    new Chart(incomeCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Salary', 'Freelance', 'Investments'],
+            datasets: [{
+                data: [3500, 600, 150],
+                backgroundColor: [
+                    '#4CAF50',
+                    '#8BC34A',
+                    '#CDDC39'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

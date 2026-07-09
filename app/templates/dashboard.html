@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Finance Tracker{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Dashboard</h1>
+    
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+        <div class="card balance-card">
+            <div class="card-header">Total Balance</div>
+            <div class="card-amount" id="totalBalance">₹0.00</div>
+            <div class="card-subtext">Overall financial position</div>
+        </div>
+
+        <div class="card income-card">
+            <div class="card-header">Total Income</div>
+            <div class="card-amount" id="totalIncome">₹0.00</div>
+            <div class="card-subtext">This month</div>
+        </div>
+
+        <div class="card expense-card">
+            <div class="card-header">Total Expenses</div>
+            <div class="card-amount" id="totalExpenses">₹0.00</div>
+            <div class="card-subtext">This month</div>
+        </div>
+
+        <div class="card savings-card">
+            <div class="card-header">Savings</div>
+            <div class="card-amount" id="totalSavings">₹0.00</div>
+            <div class="card-subtext">Allocated to goals</div>
+        </div>
+    </div>
+
+    <!-- Quick Add Transaction -->
+    <div class="quick-add-section">
+        <h2>Quick Add Transaction</h2>
+        <form id="quickAddForm" class="quick-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="transType">Type</label>
+                    <select id="transType" required>
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="groceries">Groceries</option>
+                        <option value="utilities">Utilities</option>
+                        <option value="rent">Rent</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="salary">Salary</option>
+                        <option value="freelance">Freelance</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="Optional description">
+                </div>
+                <button type="submit" class="btn btn-primary">Add</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="recent-transactions">
+        <h2>Recent Transactions</h2>
+        <div class="transaction-list" id="recentTransactions">
+            <p class="no-data">No transactions yet. Add one to get started!</p>
+        </div>
+        <a href="/transactions" class="btn btn-secondary">View All Transactions</a>
+    </div>
+
+    <!-- Month Overview Chart -->
+    <div class="chart-section">
+        <h2>Monthly Overview</h2>
+        <div class="chart-container">
+            <canvas id="monthlyChart"></canvas>
+        </div>
+    </div>
+</div>
+
+    <!-- Welcome Section -->
+    <script>
+        // Personalize welcome message
+        const userName = 'Saurav';
+        const h1 = document.querySelector('h1');
+        if (h1) {
+            h1.textContent = 'Welcome, ' + userName + '! 👋';
+        }
+    </script>
+        data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [
+                {
+                    label: 'Income',
+                    data: [1000, 1200, 950, 1100],
+                    backgroundColor: '#4CAF50'
+                },
+                {
+                    label: 'Expenses',
+                    data: [600, 700, 650, 680],
+                    backgroundColor: '#f44336'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
